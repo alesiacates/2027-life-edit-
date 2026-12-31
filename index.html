@@ -389,6 +389,40 @@ nav button:hover {
   border-radius: 12px;
   padding: 13px;
 }
+  /* DAILY PRIORITY CHECKLIST */
+.priority-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0;
+  padding: 8px 12px;
+  background: #fffdf8;
+  border: 1px solid #c4ddf5;
+  border-radius: 12px;
+}
+
+.priority-item input[type="checkbox"] {
+  width: 20px;
+  min-width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: #7798bd;
+}
+
+.priority-item input[type="text"],
+.priority-item input:not([type]) {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+  padding: 8px;
+  border: none;
+  background: transparent;
+}
+
+.priority-item input:focus {
+  outline: none;
+}
 </style>
 
 </head>
