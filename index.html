@@ -129,39 +129,60 @@
 </style>
 
 </head>
+
 <body>
   <header>
     <p>♡ A YEAR OF GROWTH & PURPOSE ♡</p>
     <h1>2027 Intentional Year</h1>
     <p>Becoming the woman God created me to be.</p>
+    <p>✧ Faith • Growth • Becoming ✧</p>
   </header>
 
   <nav>
-    <button onclick="showSection('home')">Home</button>
+    <button onclick="showSection('home')">♡ Home</button>
     <button onclick="showSection('goals')">Goals</button>
+    <button onclick="showSection('vision')">My Vision</button>
+    <button onclick="showSection('monthly')">Monthly</button>
+    <button onclick="showSection('bingo')">2027 Bingo</button>
     <button onclick="showSection('faith')">Faith</button>
     <button onclick="showSection('fitness')">Wellness</button>
     <button onclick="showSection('budget')">Budget</button>
+    <button onclick="showSection('family')">Family</button>
     <button onclick="showSection('journal')">Journal</button>
+    <button onclick="showSection('custom')">My Sections</button>
   </nav>
 
   <main>
+    <!-- HOME -->
     <section id="home">
       <div class="card">
-        <h2>♡ Welcome to your year</h2>
+        <h2>♡ Welcome to your intentional year</h2>
         <p>A fresh year. A fresh opportunity. Small steps, intentional living, and becoming.</p>
         <p class="muted">Your life, your goals, your pace.</p>
       </div>
+
       <div class="card">
         <h2>My word for 2027</h2>
         <input placeholder="Choose your word for the year..." />
       </div>
+
       <div class="card">
         <h2>My 2027 vision</h2>
         <textarea rows="4" placeholder="What do I want this year to look and feel like?"></textarea>
       </div>
+
+      <div class="card">
+        <h2>♡ My yearly reminder</h2>
+        <p>I don't have to become her overnight. I just have to keep showing up.</p>
+      </div>
+
+      <div class="card">
+        <h2>My priorities</h2>
+        <p>Faith • Health • Motherhood • Financial freedom • Self-love</p>
+      </div>
     </section>
 
+    <!-- GOALS -->
     <section id="goals" hidden>
       <div class="card">
         <h2>♡ My Goals</h2>
@@ -171,6 +192,7 @@
       </div>
     </section>
 
+    <!-- FAITH -->
     <section id="faith" hidden>
       <div class="card">
         <h2>Faith & Bible Study</h2>
@@ -178,6 +200,7 @@
       </div>
     </section>
 
+    <!-- WELLNESS -->
     <section id="fitness" hidden>
       <div class="card">
         <h2>Wellness & Fitness</h2>
@@ -185,6 +208,7 @@
       </div>
     </section>
 
+    <!-- BUDGET -->
     <section id="budget" hidden>
       <div class="card">
         <h2>Money & Budget</h2>
@@ -192,10 +216,74 @@
       </div>
     </section>
 
+    <!-- JOURNAL -->
     <section id="journal" hidden>
       <div class="card">
         <h2>My Journal</h2>
         <textarea rows="7" placeholder="Write freely. This space is yours..."></textarea>
+      </div>
+    </section>
+
+    <!-- VISION BOARD -->
+    <section id="vision" hidden>
+      <div class="card">
+        <h2>♡ My 2027 Vision Board</h2>
+        <p>What am I dreaming, praying, and working toward?</p>
+        <textarea rows="7" placeholder="Describe your dream life, experiences, home, relationships, career, and personal growth..."></textarea>
+      </div>
+      <div class="card">
+        <h2>Who I am becoming</h2>
+        <textarea rows="5" placeholder="The woman I want to become..."></textarea>
+      </div>
+    </section>
+
+    <!-- MONTHLY PLANNER -->
+    <section id="monthly" hidden>
+      <div class="card">
+        <h2>♡ My Monthly Planner</h2>
+        <p>Monthly intentions, priorities, and goals.</p>
+        <textarea rows="5" placeholder="January goals and intentions..."></textarea>
+        <textarea rows="5" placeholder="February goals and intentions..."></textarea>
+        <textarea rows="5" placeholder="March goals and intentions..."></textarea>
+        <textarea rows="5" placeholder="April goals and intentions..."></textarea>
+        <textarea rows="5" placeholder="May goals and intentions..."></textarea>
+        <textarea rows="5" placeholder="June goals and intentions..."></textarea>
+        <textarea rows="5" placeholder="July goals and intentions..."></textarea>
+        <textarea rows="5" placeholder="August goals and intentions..."></textarea>
+        <textarea rows="5" placeholder="September goals and intentions..."></textarea>
+        <textarea rows="5" placeholder="October goals and intentions..."></textarea>
+        <textarea rows="5" placeholder="November goals and intentions..."></textarea>
+        <textarea rows="5" placeholder="December goals and intentions..."></textarea>
+      </div>
+    </section>
+
+    <!-- BINGO -->
+    <section id="bingo" hidden>
+      <div class="card">
+        <h2>♡ My 2027 Bingo</h2>
+        <p>Little adventures, big accomplishments, and memories to make.</p>
+        <textarea rows="8" placeholder="Write your 2027 bingo ideas here..."></textarea>
+        <p class="muted">We'll turn this into an interactive bingo board next!</p>
+      </div>
+    </section>
+
+    <!-- FAMILY -->
+    <section id="family" hidden>
+      <div class="card">
+        <h2>♡ Motherhood & Family</h2>
+        <textarea rows="5" placeholder="Memories I want to make with my son..."></textarea>
+        <textarea rows="5" placeholder="Family activities and traditions..."></textarea>
+        <textarea rows="5" placeholder="Things I want to teach and experience together..."></textarea>
+      </div>
+    </section>
+
+    <!-- CUSTOM SECTIONS -->
+    <section id="custom" hidden>
+      <div class="card">
+        <h2>♡ My Personal Space</h2>
+        <p>Use this area for anything else you want to organize.</p>
+        <textarea rows="5" placeholder="My custom section ideas..."></textarea>
+        <textarea rows="5" placeholder="Additional notes and plans..."></textarea>
       </div>
     </section>
   </main>
@@ -211,18 +299,23 @@
     function addGoal() {
       const input = document.getElementById('goalInput');
       if (!input.value.trim()) return;
+
       const item = document.createElement('div');
       item.className = 'goal';
+
       const check = document.createElement('input');
       check.type = 'checkbox';
       check.style.width = 'auto';
+
       const label = document.createElement('span');
       label.textContent = ' ' + input.value;
+
       item.append(check, label);
       document.getElementById('goalList').appendChild(item);
       input.value = '';
     }
   </script>
-<script type="module" src="app.js"></script>
+</body>
+
 </body>
 </html>
