@@ -305,6 +305,43 @@ nav button:hover {
   text-align: center;
   padding: 35px 22px;
 }
+  /* YEARLY PROGRESS TRACKER */
+.year-progress {
+  background: linear-gradient(145deg, #fff4e8, #eff6fd) !important;
+  text-align: center;
+}
+
+.year-progress h1 {
+  font-size: 42px !important;
+  color: #74513d !important;
+  margin: 15px 0;
+}
+
+.progress-track {
+  width: 100%;
+  height: 15px;
+  background: #fffdf8;
+  border: 1px solid #c4ddf5;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 20px 0;
+}
+
+#yearProgressBar {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #7798bd, #c4ddf5);
+  border-radius: 20px;
+  transition: width 0.5s ease;
+}
+
+.progress-details {
+  display: flex;
+  justify-content: space-around;
+  gap: 10px;
+  color: #74513d;
+  font-size: 13px;
+}
 </style>
 
 </head>
@@ -378,7 +415,24 @@ nav button:hover {
     <p>Little by little, I'm creating a life that feels peaceful, purposeful and full of joy.</p>
     <p class="muted">A year to remember. A woman to become. ♡</p>
   </div>
+<div class="card year-progress">
+  <p class="muted">✧ MY 2027 JOURNEY ✧</p>
+  <h2>Making this year count ♡</h2>
 
+  <h1 id="yearPercent">0%</h1>
+  <p>of 2027 completed</p>
+
+  <div class="progress-track">
+    <div id="yearProgressBar"></div>
+  </div>
+
+  <div class="progress-details">
+    <span><strong id="daysPassed">0</strong> days passed</span>
+    <span><strong id="daysRemaining">365</strong> days remaining</span>
+  </div>
+
+  <p class="muted">Every little step counts. Keep blooming! ♡</p>
+</div>
 </section>
 
 
