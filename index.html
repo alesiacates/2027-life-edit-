@@ -27,7 +27,42 @@
     background: var(--cream);
     color: var(--navy);
   }
+/* SIDEBAR + DASHBOARD LAYOUT */
+.app-layout {
+  display: flex;
+  align-items: stretch;
+  min-height: calc(100vh - 100px);
+}
 
+.app-layout nav {
+  flex-shrink: 0;
+}
+
+/* PHONE LAYOUT */
+@media (max-width: 650px) {
+  .app-layout {
+    flex-direction: column;
+  }
+
+  .app-layout nav {
+    width: 100%;
+    min-width: 0;
+    min-height: auto;
+    flex-direction: row;
+    overflow-x: auto;
+    padding: 10px;
+    border-right: none;
+    border-bottom: 1px solid #d9e6f2;
+  }
+
+  .app-layout nav button {
+    flex-shrink: 0;
+  }
+
+  .app-layout main {
+    padding: 12px;
+  }
+}
   header {
     background: linear-gradient(135deg, #dceafa, #f3f7fc);
     text-align: center;
