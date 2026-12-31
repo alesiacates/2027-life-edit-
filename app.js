@@ -242,3 +242,37 @@ onAuthStateChanged(auth, user => {
     status.textContent = "Sync error: " + error.message;
   });
 });
+// AUTOMATIC 2027 YEARLY PROGRESS
+
+function updateYearProgress() {
+  const today = new Date();
+
+  const start = Date.UTC(2027, 0, 1);
+  const todayDate = Date.UTC(
+    today.getFullYear(),
+    today.getMonth(),
+    today.getDate()
+  );
+
+  const elapsed = Math.floor(
+    (todayDate - start) / 86400000
+  );
+
+  const daysPassed = Math.min(365, Math.max(0, elapsed));
+  const daysRemaining = 365 - daysPassed;
+  const percentage = Math.round((daysPassed / 365) * 100);
+
+  document.getElementById("yearPercent").textContent =
+    percentage + "%";
+
+  document.getElementById("daysPassed").textContent =
+    daysPassed;
+
+  document.getElementById("daysRemaining").textContent =
+    daysRemaining;
+
+  document.getElementById("yearProgressBar").style.width =
+    percentage + "%";
+}
+
+updateYearProgress();
