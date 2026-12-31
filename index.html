@@ -125,7 +125,93 @@
     padding: 10px;
     border-bottom: 1px solid #e5edf6;
   }
+/* 2027 BINGO BOARD */
+.bingo-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 7px;
+  margin-top: 18px;
+}
 
+.bingo-square {
+  min-width: 0;
+  min-height: 105px;
+  padding: 5px;
+  border: 1px solid #c4ddf5;
+  border-radius: 12px;
+  background: #eff6fd;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  box-shadow: 0 2px 5px rgba(52,79,112,0.08);
+}
+
+.bingo-square textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 65px;
+  resize: vertical;
+  padding: 5px;
+  margin: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #344f70;
+  font-size: 11px;
+  text-align: center;
+  font-family: inherit;
+}
+
+.bingo-square .bingo-check {
+  width: auto;
+  align-self: center;
+  margin: 4px;
+  accent-color: #7798bd;
+  cursor: pointer;
+}
+
+.bingo-square.completed {
+  background: #dceafa;
+  border: 2px solid #7798bd;
+}
+
+.bingo-square.completed::after {
+  content: "♡";
+  position: absolute;
+  top: 2px;
+  right: 5px;
+  color: #74513d;
+  font-size: 15px;
+  pointer-events: none;
+}
+
+.bingo-square.free-space {
+  background: #fff4e8;
+  border: 2px solid #74513d;
+}
+
+.bingo-square.free-space textarea {
+  color: #74513d;
+  font-weight: bold;
+}
+
+@media (max-width: 480px) {
+  .bingo-grid {
+    gap: 4px;
+  }
+
+  .bingo-square {
+    min-height: 90px;
+    padding: 3px;
+  }
+
+  .bingo-square textarea {
+    min-height: 58px;
+    font-size: 9px;
+    padding: 3px;
+  }
+}
 </style>
 
 </head>
