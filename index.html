@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8e9ed">
+  <title>2027 Intentional Year</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Georgia, serif;
+      background: #fff9f7;
+      color: #59464b;
+    }
+    header {
+      background: #f5e1e6;
+      text-align: center;
+      padding: 35px 15px;
+    }
+    header h1 {
+      font-size: 30px;
+      margin: 5px;
+    }
+    header p { font-style: italic; }
+    nav {
+      display: flex;
+      overflow-x: auto;
+      gap: 10px;
+      padding: 15px;
+      background: white;
+    }
+    nav button {
+      border: 1px solid #e8cbd3;
+      background: #fff7f8;
+      color: #75545f;
+      padding: 10px 15px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+    main {
+      max-width: 850px;
+      margin: auto;
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      border: 1px solid #f0dfe3;
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 14px #79545b10;
+    }
+    h2 { color: #a46d7d; }
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 7px 0;
+      border: 1px solid #e8cbd3;
+      border-radius: 10px;
+      font: inherit;
+    }
+    .action {
+      background: #c58b9b;
+      color: white;
+      border: 0;
+      border-radius: 20px;
+      padding: 11px 18px;
+      cursor: pointer;
+    }
+    .muted { color: #947e83; font-size: 14px; }
+    .goal {
+      padding: 10px;
+      border-bottom: 1px solid #f3e7ea;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <p>♡ A YEAR OF GROWTH & PURPOSE ♡</p>
+    <h1>2027 Intentional Year</h1>
+    <p>Becoming the woman God created me to be.</p>
+  </header>
+
+  <nav>
+    <button onclick="showSection('home')">Home</button>
+    <button onclick="showSection('goals')">Goals</button>
+    <button onclick="showSection('faith')">Faith</button>
+    <button onclick="showSection('fitness')">Wellness</button>
+    <button onclick="showSection('budget')">Budget</button>
+    <button onclick="showSection('journal')">Journal</button>
+  </nav>
+
+  <main>
+    <section id="home">
+      <div class="card">
+        <h2>♡ Welcome to your year</h2>
+        <p>A fresh year. A fresh opportunity. Small steps, intentional living, and becoming.</p>
+        <p class="muted">Your life, your goals, your pace.</p>
+      </div>
+      <div class="card">
+        <h2>My word for 2027</h2>
+        <input placeholder="Choose your word for the year..." />
+      </div>
+      <div class="card">
+        <h2>My 2027 vision</h2>
+        <textarea rows="4" placeholder="What do I want this year to look and feel like?"></textarea>
+      </div>
+    </section>
+
+    <section id="goals" hidden>
+      <div class="card">
+        <h2>♡ My Goals</h2>
+        <input id="goalInput" placeholder="Write a goal..." />
+        <button class="action" onclick="addGoal()">Add goal</button>
+        <div id="goalList"></div>
+      </div>
+    </section>
+
+    <section id="faith" hidden>
+      <div class="card">
+        <h2>Faith & Bible Study</h2>
+        <textarea rows="4" placeholder="Scripture, prayer requests, and reflections..."></textarea>
+      </div>
+    </section>
+
+    <section id="fitness" hidden>
+      <div class="card">
+        <h2>Wellness & Fitness</h2>
+        <textarea rows="4" placeholder="Movement, meals, habits, and progress..."></textarea>
+      </div>
+    </section>
+
+    <section id="budget" hidden>
+      <div class="card">
+        <h2>Money & Budget</h2>
+        <textarea rows="4" placeholder="Bills, savings, debt payoff, and spending goals..."></textarea>
+      </div>
+    </section>
+
+    <section id="journal" hidden>
+      <div class="card">
+        <h2>My Journal</h2>
+        <textarea rows="7" placeholder="Write freely. This space is yours..."></textarea>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function showSection(id) {
+      document.querySelectorAll('main section').forEach(section => {
+        section.hidden = section.id !== id;
+      });
+      window.scrollTo(0, 0);
+    }
+
+    function addGoal() {
+      const input = document.getElementById('goalInput');
+      if (!input.value.trim()) return;
+      const item = document.createElement('div');
+      item.className = 'goal';
+      const check = document.createElement('input');
+      check.type = 'checkbox';
+      check.style.width = 'auto';
+      const label = document.createElement('span');
+      label.textContent = ' ' + input.value;
+      item.append(check, label);
+      document.getElementById('goalList').appendChild(item);
+      input.value = '';
+    }
+  </script>
+</body>
+</html>
