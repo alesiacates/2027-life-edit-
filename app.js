@@ -1,0 +1,183 @@
+
+import { auth, db } from "./firebase.js";
+
+import {
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+
+import {
+  doc,
+  setDoc,
+  onSnapshot
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+const main = document.querySelector("main");
+
+const account = document.createElement("div");
+account.className = "card";
+account.innerHTML = `
+  <h2>♡ My Private Account</h2>
+  <p id="accountStatus">Sign in to access your planner.</p>
+  <input id="email" type="email" placeholder="Email address">
+  <input id="password" type="password" placeholder="Password">
+  <button class="action" id="signup">Create Account</button>
+  <button class="action" id="login">Log In</button>
+  <button class="action" id="logout" hidden>Log Out</button>
+`;
+main.prepend(account);
+
+const status = document.getElementById("accountStatus");
+
+document.getElementById("signup").onclick = async () => {
+  try {
+    await createUserWithEmailAndPassword(
+      auth,
+      document.getElementById("email").value,
+      document.getElementById("password").value
+    );
+  } catch (error) {
+    status.textContent = error.message;
+  }
+};
+
+document.getElementById("login").onclick = async () => {
+  try {
+    await signInWithEmailAndPassword(
+      auth,
+      document.getElementById("email").value,
+      document.getElementById("password").value
+    );
+  } catch (error) {
+    status.textContent = error.message;
+  }
+};
+
+document.getElementById("logout").onclick = () => signOut(auth);
+
+let saveTimer;
+let stopListening;
+let restoring = false;
+let currentUser = null;
+
+function collectData() {
+  const fields = {};
+
+  document.querySelectorAll("main input, main textarea").forEach((element, index) => {
+    if (element.id !== "goalInput") {
+      const key = element.dataset.saveKey || `field_${index}`;
+      element.dataset.saveKey = key;
+      fields[key] = element.type === "checkbox"
+        ? element.checked
+        : element.value;
+    }
+  });
+
+  const goals = [...document.querySelectorAll("#goalList .goal")].map(item => ({
+    text: item.querySelector("span")?.textContent || "",
+    done: item.querySelector("input")?.checked || false
+  }));
+
+  return { fields, goals };
+}
+
+function saveData() {
+  if (!currentUser || restoring) return;
+
+  clearTimeout(saveTimer);
+
+  saveTimer = setTimeout(async () => {
+    try {
+      await setDoc(
+        doc(db, "users", currentUser.uid, "planner", "main"),
+        collectData()
+      );
+      status.textContent = "♡ Your planner is saved!";
+    } catch (error) {
+      status.textContent = "Save error: " + error.message;
+    }
+  }, 700);
+}
+
+function restoreData(data) {
+  restoring = true;
+
+  document.querySelectorAll("main input, main textarea").forEach((element, index) => {
+    if (element.id === "goalInput") return;
+
+    const key = element.dataset.saveKey || `field_${index}`;
+    element.dataset.saveKey = key;
+
+    if (data.fields && key in data.fields) {
+      if (element.type === "checkbox") {
+        element.checked = data.fields[key];
+      } else {
+        element.value = data.fields[key];
+      }
+    }
+  });
+
+  const list = document.getElementById("goalList");
+  list.innerHTML = "";
+
+  (data.goals || []).forEach(goal => {
+    const item = document.createElement("div");
+    item.className = "goal";
+
+    const check = document.createElement("input");
+    check.type = "checkbox";
+    check.checked = goal.done;
+    check.style.width = "auto";
+
+    const label = document.createElement("span");
+    label.textContent = " " + goal.text;
+
+    item.append(check, label);
+    list.appendChild(item);
+  });
+
+  restoring = false;
+}
+
+document.addEventListener("input", saveData);
+document.addEventListener("change", saveData);
+
+const goalList = document.getElementById("goalList");
+
+new MutationObserver(saveData).observe(goalList, {
+  childList: true,
+  subtree: true
+});
+
+onAuthStateChanged(auth, user => {
+  currentUser = user;
+
+  if (stopListening) {
+    stopListening();
+    stopListening = null;
+  }
+
+  document.getElementById("signup").hidden = !!user;
+  document.getElementById("login").hidden = !!user;
+  document.getElementById("logout").hidden = !user;
+
+  if (!user) {
+    status.textContent = "Sign in to access your planner.";
+    return;
+  }
+
+  status.textContent = "Loading your planner...";
+
+  const planner = doc(db, "users", user.uid, "planner", "main");
+
+  stopListening = onSnapshot(planner, snapshot => {
+    if (snapshot.exists()) {
+      restoreData(snapshot.data());
+    }
+    status.textContent = "♡ Signed in: " + user.email;
+  }, error => {
+    status.textContent = "Sync error: " + error.message;
+  });
+});
