@@ -293,6 +293,4 @@ function updateTodayDate() {
 }
 
 setTimeout(updateTodayDate, 500);
-<script type="module" src="app.js"></script>
-</body>
-</html>
+
