@@ -89,25 +89,6 @@ function collectData() {
   return { fields, goals };
 }
 
-
-  document.querySelectorAll("main input, main textarea").forEach((element, index) => {
-    if (element.id !== "goalInput") {
-      const key = element.dataset.saveKey || `field_${index}`;
-      element.dataset.saveKey = key;
-      fields[key] = element.type === "checkbox"
-        ? element.checked
-        : element.value;
-    }
-  });
-
-  const goals = [...document.querySelectorAll("#goalList .goal")].map(item => ({
-    text: item.querySelector("span")?.textContent || "",
-    done: item.querySelector("input")?.checked || false
-  }));
-
-  return { fields, goals };
-}
-
 function saveData() {
   if (!currentUser || restoring) return;
 
