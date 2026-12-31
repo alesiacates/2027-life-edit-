@@ -62,8 +62,33 @@ let stopListening;
 let restoring = false;
 let currentUser = null;
 
+
 function collectData() {
   const fields = {};
+
+  document.querySelectorAll("main input, main textarea").forEach((element, index) => {
+    if (
+      element.id === "email" ||
+      element.id === "password" ||
+      element.id === "goalInput"
+    ) return;
+
+    const key = element.dataset.saveKey || `field_${index}`;
+    element.dataset.saveKey = key;
+
+    fields[key] = element.type === "checkbox"
+      ? element.checked
+      : element.value;
+  });
+
+  const goals = [...document.querySelectorAll("#goalList .goal")].map(item => ({
+    text: item.querySelector("span")?.textContent || "",
+    done: item.querySelector("input")?.checked || false
+  }));
+
+  return { fields, goals };
+}
+
 
   document.querySelectorAll("main input, main textarea").forEach((element, index) => {
     if (element.id !== "goalInput") {
