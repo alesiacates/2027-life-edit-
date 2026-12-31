@@ -168,6 +168,8 @@ onAuthStateChanged(auth, user => {
   document.getElementById("signup").hidden = !!user;
   document.getElementById("login").hidden = !!user;
   document.getElementById("logout").hidden = !user;
+  document.getElementById("email").hidden = !!user;
+document.getElementById("password").hidden = !!user;
 
   if (!user) {
     status.textContent = "Sign in to access your planner.";
