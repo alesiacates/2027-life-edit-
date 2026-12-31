@@ -41,26 +41,25 @@
 /* PHONE LAYOUT */
 @media (max-width: 650px) {
   .app-layout {
-    flex-direction: column;
+    flex-direction: row;
   }
 
   .app-layout nav {
-    width: 100%;
-    min-width: 0;
-    min-height: auto;
-    flex-direction: row;
-    overflow-x: auto;
-    padding: 10px;
-    border-right: none;
-    border-bottom: 1px solid #d9e6f2;
+    width: 115px;
+    min-width: 115px;
+    flex-direction: column;
+    padding: 8px 5px;
+    gap: 5px;
   }
 
   .app-layout nav button {
-    flex-shrink: 0;
+    white-space: normal;
+    font-size: 11px;
+    padding: 10px 6px;
   }
 
   .app-layout main {
-    padding: 12px;
+    padding: 10px;
   }
 }
   header {
