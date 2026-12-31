@@ -115,11 +115,12 @@ function saveData() {
   }, 700);
 }
 
+
 function restoreData(data) {
   restoring = true;
 
   document.querySelectorAll("main input, main textarea").forEach((element, index) => {
-    if (element.id === "goalInput") return;
+    if (element.id === "goalInput" || element.closest("#bingoBoard")) return;
 
     const key = element.dataset.saveKey || `field_${index}`;
     element.dataset.saveKey = key;
@@ -152,8 +153,43 @@ function restoreData(data) {
     list.appendChild(item);
   });
 
+  // Restore bingo board
+  const squares = document.querySelectorAll("#bingoBoard .bingo-square");
+
+  squares.forEach((square, index) => {
+    const saved = (data.bingo || [])[index];
+    const textarea = square.querySelector("textarea");
+
+    if (saved && textarea) {
+      textarea.value = saved.text;
+    }
+
+    let check = square.querySelector(".bingo-check");
+
+    if (!check) {
+      check = document.createElement("input");
+      check.type = "checkbox";
+      check.className = "bingo-check";
+      check.title = "Mark this accomplishment complete";
+      square.appendChild(check);
+    }
+
+    check.checked = saved ? saved.done : square.classList.contains("free-space");
+
+    square.classList.toggle("completed", check.checked);
+  });
+
   restoring = false;
 }
+
+// Mark bingo squares complete
+document.addEventListener("change", event => {
+  if (event.target.classList.contains("bingo-check")) {
+    event.target.closest(".bingo-square")
+      .classList.toggle("completed", event.target.checked);
+    saveData();
+  }
+});
 
 document.addEventListener("input", saveData);
 document.addEventListener("change", saveData);
@@ -164,6 +200,7 @@ new MutationObserver(saveData).observe(goalList, {
   childList: true,
   subtree: true
 });
+
 
 
 onAuthStateChanged(auth, user => {
