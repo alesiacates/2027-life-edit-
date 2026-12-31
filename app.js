@@ -276,3 +276,20 @@ function updateYearProgress() {
 }
 
 updateYearProgress();
+// AUTOMATIC DAILY DATE
+
+function updateTodayDate() {
+  const today = new Date();
+
+  const dateOptions = {
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+    year: "numeric"
+  };
+
+  document.getElementById("todayDate").textContent =
+    today.toLocaleDateString("en-US", dateOptions);
+}
+
+updateTodayDate();
