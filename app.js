@@ -63,6 +63,7 @@ let restoring = false;
 let currentUser = null;
 
 
+
 function collectData() {
   const fields = {};
 
@@ -70,7 +71,8 @@ function collectData() {
     if (
       element.id === "email" ||
       element.id === "password" ||
-      element.id === "goalInput"
+      element.id === "goalInput" ||
+      element.closest("#bingoBoard")
     ) return;
 
     const key = element.dataset.saveKey || `field_${index}`;
@@ -86,8 +88,14 @@ function collectData() {
     done: item.querySelector("input")?.checked || false
   }));
 
-  return { fields, goals };
+  const bingo = [...document.querySelectorAll("#bingoBoard .bingo-square")].map(item => ({
+    text: item.querySelector("textarea")?.value || "",
+    done: item.classList.contains("completed")
+  }));
+
+  return { fields, goals, bingo };
 }
+
 
 function saveData() {
   if (!currentUser || restoring) return;
