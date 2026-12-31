@@ -292,4 +292,4 @@ function updateTodayDate() {
     today.toLocaleDateString("en-US", dateOptions);
 }
 
-updateTodayDate();
+setTimeout(updateTodayDate, 500);
