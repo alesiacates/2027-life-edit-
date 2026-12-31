@@ -189,7 +189,6 @@ onAuthStateChanged(auth, user => {
     }
 
     if (firstSnapshot) {
-      status.textContent = "♡ Signed in: " + user.email;
       firstSnapshot = false;
     }
   }, error => {
