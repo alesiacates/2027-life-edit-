@@ -157,6 +157,7 @@ new MutationObserver(saveData).observe(goalList, {
   subtree: true
 });
 
+
 onAuthStateChanged(auth, user => {
   currentUser = user;
 
@@ -169,7 +170,7 @@ onAuthStateChanged(auth, user => {
   document.getElementById("login").hidden = !!user;
   document.getElementById("logout").hidden = !user;
   document.getElementById("email").hidden = !!user;
-document.getElementById("password").hidden = !!user;
+  document.getElementById("password").hidden = !!user;
 
   if (!user) {
     status.textContent = "Sign in to access your planner.";
@@ -180,11 +181,17 @@ document.getElementById("password").hidden = !!user;
 
   const planner = doc(db, "users", user.uid, "planner", "main");
 
+  let firstSnapshot = true;
+
   stopListening = onSnapshot(planner, snapshot => {
     if (snapshot.exists()) {
       restoreData(snapshot.data());
     }
-    status.textContent = "♡ Signed in: " + user.email;
+
+    if (firstSnapshot) {
+      status.textContent = "♡ Signed in: " + user.email;
+      firstSnapshot = false;
+    }
   }, error => {
     status.textContent = "Sync error: " + error.message;
   });
