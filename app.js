@@ -226,15 +226,17 @@ onAuthStateChanged(auth, user => {
 
   const planner = doc(db, "users", user.uid, "planner", "main");
 
-  let firstSnapshot = true;
-
   stopListening = onSnapshot(planner, snapshot => {
     if (snapshot.exists()) {
       restoreData(snapshot.data());
-    }
-
-    if (firstSnapshot) {
-      firstSnapshot = false;
+      status.textContent = "♡ Your planner is saved!";
+    } else {
+      restoreData({
+        fields: {},
+        goals: [],
+        bingo: []
+      });
+      status.textContent = "♡ Your planner is ready!";
     }
   }, error => {
     status.textContent = "Sync error: " + error.message;
