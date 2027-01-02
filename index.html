@@ -779,6 +779,22 @@ nav button:hover {
         <textarea rows="5" placeholder="Additional notes and plans..."></textarea>
       </div>
     </section>
+    <section id="calendar" hidden>
+  <div class="card">
+    <p class="muted">✧ PLAN WITH PURPOSE ✧</p>
+    <h2>♡ My Calendar</h2>
+    <p>Keep track of the little and big moments that matter.</p>
+
+    <h3 id="calendarMonth"></h3>
+
+    <div class="calendar-controls">
+      <button onclick="changeMonth(-1)">‹ Previous</button>
+      <button onclick="changeMonth(1)">Next ›</button>
+    </div>
+
+    <div id="calendarGrid" class="calendar-grid"></div>
+  </div>
+</section>
   </main>
 </div>
   <script>
