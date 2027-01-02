@@ -351,5 +351,7 @@ function changeMonth(amount) {
   renderCalendar();
 }
 
-renderCalendar();
+window.changeMonth = changeMonth;
+
+setTimeout(renderCalendar, 500);
 
