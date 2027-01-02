@@ -444,6 +444,62 @@ nav button:hover {
   accent-color: #7798bd;
   cursor: pointer;
 }
+  /* MY MONTHLY CALENDAR */
+
+.calendar-controls {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.calendar-controls button {
+  background: #dceafa;
+  color: #344f70;
+  border: 1px solid #c4ddf5;
+  border-radius: 12px;
+  padding: 10px 16px;
+  cursor: pointer;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+  margin-top: 15px;
+}
+
+.calendar-day {
+  min-height: 65px;
+  padding: 6px 3px;
+  background: #eff6fd;
+  border: 1px solid #c4ddf5;
+  border-radius: 10px;
+  color: #344f70;
+  text-align: center;
+  font-size: 12px;
+}
+
+.calendar-day.today {
+  background: #fff4e8;
+  border: 2px solid #74513d;
+  font-weight: bold;
+}
+
+.calendar-weekday {
+  text-align: center;
+  color: #74513d;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 8px 0;
+}
+
+@media (max-width: 480px) {
+  .calendar-day {
+    min-height: 48px;
+    font-size: 10px;
+  }
+}
 </style>
 
 </head>
